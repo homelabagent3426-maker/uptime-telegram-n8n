@@ -34,8 +34,14 @@ To find your chat id: message the bot, then open
 | Failure rule | status ≥ 400 **or** transport error | The `IF` node treats both as down |
 | Alert content | target, status, timestamp | Edit the Telegram node's `text` |
 
-`neverError` is set on the HTTP node on purpose: a refused connection must arrive as data, not
-as a failed execution that silently stops the workflow.
+**The setting that actually matters in n8n 2.x:** the HTTP node's *On Error → Continue (using
+error output)*, with the **error output wired into the same IF as the success output**. Without
+it a refused connection aborts the execution before the IF ever runs — a monitor that is silent
+in exactly the situation you built it for. The IF tests `status >= 400` **or** the presence of an
+`error` object, so a dead host, a 500 and a timeout all take the same branch.
+
+`Never Error` on its own does not do this in 2.x: it only changes JSON-parse fallback behaviour.
+That subtlety is why most copy-paste versions of this workflow look right and never fire.
 
 ## What it deliberately does not do
 

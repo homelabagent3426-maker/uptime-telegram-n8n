@@ -41,7 +41,8 @@
       "position": [
         220,
         0
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -88,7 +89,7 @@
     {
       "parameters": {
         "chatId": "REPLACE_WITH_YOUR_CHAT_ID",
-        "text": "=🔴 {{ $('Check URL').item.json.url || 'target' }} is down\nstatus: {{ $json.statusCode || 'no response' }}\nchecked: {{ $now.format('yyyy-LL-dd HH:mm') }}",
+        "text": "=\ud83d\udd34 {{ $('Check URL').item.json.url || 'target' }} is down\nstatus: {{ $json.statusCode || 'no response' }}\nchecked: {{ $now.format('yyyy-LL-dd HH:mm') }}",
         "additionalFields": {
           "appendAttribution": false
         }
@@ -117,6 +118,13 @@
     },
     "Check URL": {
       "main": [
+        [
+          {
+            "node": "Down?",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Down?",
